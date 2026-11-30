@@ -65,6 +65,14 @@ export default async (request: Lti13Event, schoolConfig: Lti13Config): Promise<L
         }
         break;
       }
+      case 'email': {
+        if (Object.keys(payload).includes('email')) {
+          iliosSearchId = payload.email as string;
+        } else {
+          throw new Error('email missing from payload');
+        }
+        break;
+      }
       default:
         console.info(schoolConfig, payload);
         throw new Error(`Undefined ${schoolConfig.ltiPostField} requested.`);
