@@ -29,7 +29,7 @@ describe('Requests new token from API', function () {
   });
 
   it('fails when request fails', async function () {
-    fetchMock.mockResponseOnce('', { status: 401 });
+    fetchMock.mockResponseOnce('', { status: 401, statusText: 'Unauthorized' });
     await expect(async () => {
       await requestJWT(123, config);
     }).rejects.toThrow(`Unable to request token for user: Unauthorized`);
