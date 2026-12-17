@@ -25,7 +25,7 @@ jobs:
         run: |
           rm pnpm-lock.yaml
           pnpm install --fix-lockfile --ignore-scripts
-          pnpm dedupe
+          pnpm dedupe --ignore-scripts
       - name: Create Pull Request
         id: cpr
         uses: peter-evans/create-pull-request@v8
@@ -41,6 +41,10 @@ jobs:
             [1]: https://github.com/peter-evans/create-pull-request
           branch: auto-update-dependencies
           labels: dependencies
+      - name: Approve Pull Request
+        run: gh pr review --approve -b "Auto Approved" ${{ steps.cpr.outputs.pull-request-number }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Enable Pull Request Automerge
         if: steps.cpr.outputs.pull-request-operation == 'created'
         run: gh pr merge --merge --auto ${{ steps.cpr.outputs.pull-request-number }}
