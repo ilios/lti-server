@@ -11,14 +11,8 @@ describe('Requests new token from API', function () {
     iliosMatchField: '',
     ltiPostField: '',
   };
-  beforeAll(function () {
-    fetchMock.enableMocks();
-  });
   beforeEach(function () {
     fetchMock.resetMocks();
-  });
-  afterAll(function () {
-    fetchMock.disableMocks();
   });
 
   it('calls the API and extracts a token', async function () {
