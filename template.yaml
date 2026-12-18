@@ -34,7 +34,7 @@ Resources:
     Properties:
       CodeUri: .
       Handler: app.dashboardHandler
-      Runtime: nodejs22.x
+      Runtime: nodejs26.x
       Architectures:
         - x86_64
       Environment:
@@ -61,7 +61,7 @@ Resources:
     Properties:
       CodeUri: .
       Handler: app.loginHandler
-      Runtime: nodejs22.x
+      Runtime: nodejs26.x
       Architectures:
         - x86_64
       Environment:
@@ -88,7 +88,7 @@ Resources:
     Properties:
       CodeUri: .
       Handler: app.payloadHandler
-      Runtime: nodejs22.x
+      Runtime: nodejs26.x
       Architectures:
         - x86_64
       Events:
