@@ -5,14 +5,8 @@ import { Lti11SchoolConfig } from '../../lib/readSchoolConfig';
 import { CreateJWT } from '../../lib/createJWT';
 
 describe('Get the ID for a user', function () {
-  beforeAll(function () {
-    fetchMock.enableMocks();
-  });
   beforeEach(function () {
     fetchMock.resetMocks();
-  });
-  afterAll(function () {
-    fetchMock.disableMocks();
   });
 
   const searchString = 'test-username';

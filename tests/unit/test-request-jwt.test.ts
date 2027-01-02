@@ -11,14 +11,8 @@ describe('Requests new token from API', function () {
     iliosMatchField: '',
     ltiPostField: '',
   };
-  beforeAll(function () {
-    fetchMock.enableMocks();
-  });
   beforeEach(function () {
     fetchMock.resetMocks();
-  });
-  afterAll(function () {
-    fetchMock.disableMocks();
   });
 
   it('calls the API and extracts a token', async function () {
@@ -35,7 +29,7 @@ describe('Requests new token from API', function () {
   });
 
   it('fails when request fails', async function () {
-    fetchMock.mockResponseOnce('', { status: 401 });
+    fetchMock.mockResponseOnce('', { status: 401, statusText: 'Unauthorized' });
     await expect(async () => {
       await requestJWT(123, config);
     }).rejects.toThrow(`Unable to request token for user: Unauthorized`);
